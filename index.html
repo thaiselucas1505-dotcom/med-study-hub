@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MED STUDY HUB — Plataforma para Estudantes de Medicina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-app: #f7f8fa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f3f6;
+      --bg-hover: #eceef2;
+      --text-primary: #111318;
+      --text-secondary: #5a6270;
+      --text-muted: #8b93a1;
+      --border-color: #e4e7ec;
+      --border-strong: #d0d5dd;
+      --accent: #0f766e;
+      --accent-hover: #0d5e58;
+      --accent-soft: #e6f4f1;
+      --accent-text: #0f766e;
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
+      --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.06);
+      --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0c0e12;
+      --bg-surface: #14171d;
+      --bg-subtle: #1c2028;
+      --bg-hover: #242934;
+      --text-primary: #f2f4f7;
+      --text-secondary: #9aa3b2;
+      --text-muted: #687285;
+      --border-color: #242934;
+      --border-strong: #323946;
+      --accent: #14b8a6;
+      --accent-hover: #2dd4bf;
+      --accent-soft: rgba(20, 184, 166, 0.14);
+      --accent-text: #5eead4;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .input-field {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 0.625rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      outline: none;
+      width: 100%;
+    }
+    .input-field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover { background-color: var(--accent-hover); }
+    .btn-primary:active { transform: scale(0.98); }
+    [data-theme="dark"] .btn-primary { color: #06211f; font-weight: 600; }
+
+    .btn-ghost {
+      color: var(--text-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-ghost:hover { background-color: var(--bg-hover); color: var(--text-primary); }
+
+    .nav-item {
+      color: var(--text-secondary);
+      border-radius: 0.625rem;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-item:hover { background-color: var(--bg-hover); color: var(--text-primary); }
+    .nav-item.active {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .badge-accent { background-color: var(--accent-soft); color: var(--accent-text); }
+
+    .tab-btn {
+      color: var(--text-secondary);
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--text-primary); background-color: var(--bg-hover); }
+    .tab-btn.active {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+      font-weight: 600;
+    }
+
+    .sidebar {
+      background-color: var(--bg-surface);
+      border-right: 1px solid var(--border-color);
+      transition: width 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .sidebar.collapsed { width: 4.75rem; }
+    .sidebar.collapsed .nav-label,
+    .sidebar.collapsed .brand-text,
+    .sidebar.collapsed .sidebar-section-title,
+    .sidebar.collapsed .sidebar-footer-text,
+    .sidebar.collapsed .nav-badge { display: none; }
+    .sidebar.collapsed .nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
+
+    .fade-in { animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-backdrop { background-color: rgba(0, 0, 0, 0.48); backdrop-filter: blur(4px); }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
+  </style>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MED STUDY HUB" />
+</head>
+<body>
+  <div id="app" class="flex min-h-screen w-full">
+    <div id="sidebar-overlay" class="fixed inset-0 z-30 hidden bg-black/40 lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col lg:static lg:translate-x-0">
+      <div class="flex h-16 shrink-0 items-center justify-between px-4" style="border-bottom: 1px solid var(--border-color);">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl btn-primary shadow-sm">
+            <i data-lucide="stethoscope" class="h-5 w-5"></i>
+          </div>
+          <div class="brand-text truncate">
+            <div class="text-sm font-bold tracking-tight leading-none">MED STUDY HUB</div>
+            <div class="text-[11px] mt-0.5" style="color: var(--text-muted);">Etapas 1 e 2 · Editável</div>
+          </div>
+        </div>
+        <button id="btn-close-mobile" class="btn-ghost rounded-lg p-1.5 lg:hidden" title="Fechar menu">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+        <div>
+          <div class="sidebar-section-title px-2.5 mb-2 text-[10px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Principal</div>
+          <div class="space-y-0.5" id="nav-primary"></div>
+        </div>
+        <div>
+          <div class="sidebar-section-title px-2.5 mb-2 text-[10px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Módulos da Plataforma</div>
+          <div class="space-y-0.5" id="nav-modules"></div>
+        </div>
+        <div>
+          <div class="sidebar-section-title px-2.5 mb-2 text-[10px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Sistema</div>
+          <div class="space-y-0.5" id="nav-system"></div>
+        </div>
+      </nav>
+
+      <div class="shrink-0 p-3" style="border-top: 1px solid var(--border-color);">
+        <button id="btn-collapse-sidebar" class="btn-ghost hidden w-full items-center justify-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium lg:flex" title="Recolher menu lateral">
+          <i data-lucide="panel-left-close" class="h-4 w-4" id="collapse-icon"></i>
+          <span class="sidebar-footer-text">Recolher menu</span>
+        </button>
+        <div class="sidebar-footer-text mt-2 flex items-center gap-2 px-2.5 py-1.5">
+          <span class="h-2 w-2 rounded-full" style="background-color: var(--accent);"></span>
+          <span class="text-[11px] truncate" style="color: var(--text-muted);" id="persistence-label">Salvo localmente</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex min-w-0 flex-1 flex-col">
+      <header class="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-3 px-4 sm:px-6" style="background-color: var(--bg-surface); border-bottom: 1px solid var(--border-color);">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="btn-open-mobile" class="btn-ghost rounded-lg p-2 lg:hidden" title="Abrir menu">
+            <i data-lucide="menu" class="h-5 w-5"></i>
+          </button>
+          <div class="min-w-0">
+            <h1 id="header-title" class="truncate text-base font-semibold tracking-tight">Dashboard</h1>
+            <p id="header-subtitle" class="hidden truncate text-xs sm:block" style="color: var(--text-muted);">Visão geral da sua rotina acadêmica</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-open-search" class="surface-subtle flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium transition hover:opacity-85" title="Buscar na plataforma (Ctrl+K)">
+            <i data-lucide="search" class="h-3.5 w-3.5" style="color: var(--text-muted);"></i>
+            <span class="hidden sm:inline" style="color: var(--text-secondary);">Buscar...</span>
+            <kbd class="hidden md:inline rounded px-1.5 py-0.5 text-[10px] font-semibold" style="background-color: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-muted);">Ctrl K</kbd>
+          </button>
+
+          <button id="btn-customize-dashboard" class="btn-ghost flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium" title="Personalizar dashboard">
+            <i data-lucide="sliders-horizontal" class="h-4 w-4"></i>
+            <span class="hidden md:inline">Personalizar</span>
+          </button>
+
+          <button id="btn-theme-toggle" class="btn-ghost rounded-lg p-2" title="Alternar modo claro/escuro">
+            <i data-lucide="moon" class="h-4 w-4" id="theme-icon"></i>
+          </button>
+
+          <button id="btn-open-profile" class="surface-subtle flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold transition hover:opacity-85" title="Perfil do estudante">
+            <span id="profile-initials">M</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto fade-in"></main>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="modal-search" class="modal-backdrop fixed inset-0 z-50 hidden items-start justify-center p-4 pt-[12vh]">
+    <div class="surface w-full max-w-xl rounded-2xl overflow-hidden" style="box-shadow: var(--shadow-lg);">
+      <div class="flex items-center gap-3 px-4 py-3" style="border-bottom: 1px solid var(--border-color);">
+        <i data-lucide="search" class="h-4 w-4 shrink-0" style="color: var(--text-muted);"></i>
+        <input id="search-input" type="text" placeholder="Buscar disciplinas, tarefas, professores ou módulos..." class="w-full bg-transparent text-sm outline-none" style="color: var(--text-primary);" autocomplete="off" />
+        <button id="btn-close-search" class="btn-ghost rounded-md px-2 py-0.5 text-[11px]">Esc</button>
+      </div>
+      <div id="search-results" class="max-h-80 overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- Customize Dashboard Modal -->
+  <div id="modal-customize" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="surface w-full max-w-md rounded-2xl overflow-hidden" style="box-shadow: var(--shadow-lg);">
+      <div class="flex items-center justify-between px-5 py-4" style="border-bottom: 1px solid var(--border-color);">
+        <div>
+          <h3 class="text-sm font-semibold">Personalizar Dashboard</h3>
+          <p class="text-xs mt-0.5" style="color: var(--text-muted);">Ative, desative e reordene os blocos da tela inicial.</p>
+        </div>
+        <button id="btn-close-customize" class="btn-ghost rounded-lg p-1.5"><i data-lucide="x" class="h-4 w-4"></i></button>
+      </div>
+      <div id="customize-list" class="p-4 space-y-2 max-h-96 overflow-y-auto"></div>
+      <div class="flex items-center justify-between px-5 py-3.5" style="border-top: 1px solid var(--border-color); background-color: var(--bg-subtle);">
+        <button id="btn-reset-layout" class="btn-ghost rounded-lg px-3 py-1.5 text-xs font-medium">Restaurar padrão</button>
+        <button id="btn-save-customize" class="btn-primary rounded-lg px-4 py-1.5 text-xs font-semibold">Concluir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div id="modal-profile" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="surface w-full max-w-md rounded-2xl overflow-hidden" style="box-shadow: var(--shadow-lg);">
+      <div class="flex items-center justify-between px-5 py-4" style="border-bottom: 1px solid var(--border-color);">
+        <div>
+          <h3 class="text-sm font-semibold">Perfil do Estudante</h3>
+          <p class="text-xs mt-0.5" style="color: var(--text-muted);">Salvo localmente no seu navegador.</p>
+        </div>
+        <button id="btn-close-profile" class="btn-ghost rounded-lg p-1.5"><i data-lucide="x" class="h-4 w-4"></i></button>
+      </div>
+      <form id="form-profile" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">Nome</label>
+          <input id="input-user-name" type="text" placeholder="Seu nome" class="input-field" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">Universidade / Faculdade</label>
+          <input id="input-user-uni" type="text" placeholder="Ex.: Faculdade de Medicina" class="input-field" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">Período atual</label>
+            <select id="input-user-semester" class="input-field">
+              <option value="">Selecionar...</option>
+              <option value="1º período">1º período</option>
+              <option value="2º período">2º período</option>
+              <option value="3º período">3º período</option>
+              <option value="4º período">4º período</option>
+              <option value="5º período">5º período</option>
+              <option value="6º período">6º período</option>
+              <option value="7º período">7º período</option>
+              <option value="8º período">8º período</option>
+              <option value="9º período (Internato)">9º período (Internato)</option>
+              <option value="10º período (Internato)">10º período (Internato)</option>
+              <option value="11º período (Internato)">11º período (Internato)</option>
+              <option value="12º período (Internato)">12º período (Internato)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">Meta diária (h)</label>
+            <input id="input-user-goal" type="number" min="1" max="16" step="0.5" placeholder="4" class="input-field" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btn-cancel-profile" class="btn-ghost rounded-lg px-4 py-2 text-xs font-medium">Cancelar</button>
+          <button type="submit" class="btn-primary rounded-lg px-4 py-2 text-xs font-semibold">Salvar perfil</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Discipline Modal -->
+  <div id="modal-discipline" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="surface w-full max-w-md rounded-2xl overflow-hidden" style="box-shadow: var(--shadow-lg);">
+      <div class="flex items-center justify-between px-5 py-4" style="border-bottom: 1px solid var(--border-color);">
+        <h3 id="discipline-modal-title" class="text-sm font-semibold">Nova Disciplina</h3>
+        <button data-close-modal="modal-discipline" class="btn-ghost rounded-lg p-1.5"><i data-lucide="x" class="h-4 w-4"></i></button>
+      </div>
+      <form id="form-discipline" class="p-5 space-y-3.5">
+        <input type="hidden" id="disc-id" />
+        <div>
+          <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Nome da disciplina *</label>
+          <input id="disc-name" required type="text" placeholder="Ex.: Anatomia I, Fisiologia Respiratória" class="input-field" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Professor(a)</label>
+            <select id="disc-prof" class="input-field"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Cor</label>
+            <select id="disc-color" class="input-field">
+              <option value="#0f766e">Verde petróleo</option>
+              <option value="#2563eb">Azul</option>
+              <option value="#7c3aed">Roxo</option>
+              <option value="#db2777">Rosa</option>
+              <option value="#d97706">Âmbar</option>
+              <option value="#dc2626">Vermelho</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Total de aulas</label>
+            <input id="disc-total-classes" type="number" min="1" value="60" class="input-field" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Limite faltas (%)</label>
+            <input id="disc-max-abs" type="number" min="1" max="50" value="25" class="input-field" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Média mín.</label>
+            <input id="disc-min-grade" type="number" min="0" max="10" step="0.1" value="7" class="input-field" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-discipline" class="btn-ghost rounded-lg px-4 py-2 text-xs font-medium">Cancelar</button>
+          <button type="submit" class="btn-primary rounded-lg px-4 py-2 text-xs font-semibold">Salvar disciplina</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Professor Modal -->
+  <div id="modal-professor" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="surface w-full max-w-md rounded-2xl overflow-hidden" style="box-shadow: var(--shadow-lg);">
+      <div class="flex items-center justify-between px-5 py-4" style="border-bottom: 1px solid var(--border-color);">
+        <h3 id="prof-modal-title" class="text-sm font-semibold">Novo Professor</h3>
+        <button data-close-modal="modal-professor" class="btn-ghost rounded-lg p-1.5"><i data-lucide="x" class="h-4 w-4"></i></button>
+      </div>
+      <form id="form-professor" class="p-5 space-y-3.5">
+        <input type="hidden" id="prof-id" />
+        <div>
+          <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Nome *</label>
+          <input id="prof-name" required type="text" placeholder="Ex.: Prof. Dr. Carlos Mendes" class="input-field" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">E-mail / Contato</label>
+          <input id="prof-email" type="text" placeholder="Ex.: carlos@universidade.edu.br" class="input-field" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Perfil de cobrança em provas</label>
+          <textarea id="prof-notes" rows="3" placeholder="Ex.: Cobra casos clínicos longos, rodapés de slide, questões discursivas..." class="input-field resize-y"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-professor" class="btn-ghost rounded-lg px-4 py-2 text-xs font-medium">Cancelar</button>
+          <button type="submit" class="btn-primary rounded-lg px-4 py-2 text-xs font-semibold">Salvar professor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Task Modal -->
+  <div id="modal-task" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="surface w-full max-w-md rounded-2xl overflow-hidden" style="box-shadow: var(--shadow-lg);">
+      <div class="flex items-center justify-between px-5 py-4" style="border-bottom: 1px solid var(--border-color);">
+        <h3 id="task-modal-title" class="text-sm font-semibold">Nova Tarefa</h3>
+        <button data-close-modal="modal-task" class="btn-ghost rounded-lg p-1.5"><i data-lucide="x" class="h-4 w-4"></i></button>
+      </div>
+      <form id="form-task" class="p-5 space-y-3.5">
+        <input type="hidden" id="task-id" />
+        <div>
+          <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Título *</label>
+          <input id="task-title" required type="text" placeholder="Ex.: Resumir capítulo de insuficiência cardíaca" class="input-field" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Disciplina</label>
+            <select id="task-disc" class="input-field"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Prioridade</label>
+            <select id="task-priority" class="input-field">
+              <option value="alta">Alta</option>
+              <option value="media" selected>Média</option>
+              <option value="baixa">Baixa</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Prazo</label>
+          <input id="task-due" type="date" class="input-field" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-task" class="btn-ghost rounded-lg px-4 py-2 text-xs font-medium">Cancelar</button>
+          <button type="submit" class="btn-primary rounded-lg px-4 py-2 text-xs font-semibold">Salvar tarefa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Assessment Modal -->
+  <div id="modal-assessment" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="surface w-full max-w-md rounded-2xl overflow-hidden" style="box-shadow: var(--shadow-lg);">
+      <div class="flex items-center justify-between px-5 py-4" style="border-bottom: 1px solid var(--border-color);">
+        <h3 id="assessment-modal-title" class="text-sm font-semibold">Nova Avaliação</h3>
+        <button data-close-modal="modal-assessment" class="btn-ghost rounded-lg p-1.5"><i data-lucide="x" class="h-4 w-4"></i></button>
+      </div>
+      <form id="form-assessment" class="p-5 space-y-3.5">
+        <input type="hidden" id="ass-id" />
+        <div>
+          <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Título *</label>
+          <input id="ass-title" required type="text" placeholder="Ex.: P1, Seminário de Nefro, Trabalho" class="input-field" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Disciplina *</label>
+            <select id="ass-disc" required class="input-field"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Tipo</label>
+            <select id="ass-type" class="input-field">
+              <option value="Prova">Prova</option>
+              <option value="Trabalho">Trabalho</option>
+              <option value="Apresentação">Apresentação</option>
+              <option value="Prática/OSCE">Prática / OSCE</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Data</label>
+            <input id="ass-date" type="date" class="input-field" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Peso</label>
+            <input id="ass-weight" type="number" min="0.1" step="0.1" value="1" class="input-field" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Nota (0–10)</label>
+            <input id="ass-grade" type="number" min="0" max="10" step="0.1" placeholder="—" class="input-field" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-assessment" class="btn-ghost rounded-lg px-4 py-2 text-xs font-medium">Cancelar</button>
+          <button type="submit" class="btn-primary rounded-lg px-4 py-2 text-xs font-semibold">Salvar avaliação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Clear Data Modal -->
+  <div id="modal-confirm-reset" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="surface w-full max-w-sm rounded-2xl p-5" style="box-shadow: var(--shadow-lg);">
+      <div class="flex items-start gap-3">
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-500/10 text-red-500">
+          <i data-lucide="alert-triangle" class="h-5 w-5"></i>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold">Apagar todos os dados locais?</h3>
+          <p class="mt-1 text-xs leading-relaxed" style="color: var(--text-secondary);">
+            Isso removerá perfil, disciplinas, professores, tarefas, avaliações, notas e anotações salvas neste navegador.
+          </p>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="btn-cancel-reset" class="btn-ghost rounded-lg px-3.5 py-2 text-xs font-medium">Cancelar</button>
+        <button id="btn-confirm-reset" class="rounded-lg bg-red-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-red-700 transition">Apagar dados</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'med_study_hub_v2';
+
+      const DEFAULT_WIDGETS = [
+        { id: 'welcome', title: 'Boas-vindas e Ações', visible: true },
+        { id: 'overview', title: 'Resumo em Tempo Real', visible: true },
+        { id: 'upcoming', title: 'Próximas Avaliações e Tarefas', visible: true },
+        { id: 'quick_actions', title: 'Acesso Rápido', visible: true },
+        { id: 'scratchpad', title: 'Bloco de Notas Rápidas', visible: true }
+      ];
+
+      const NAV_ITEMS = {
+        primary: [
+          { id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard', stage: 1, status: 'live' },
+          { id: 'academico', label: 'Organização Acadêmica', icon: 'calendar-days', stage: 2, status: 'live' }
+        ],
+        modules: [
+          {
+            id: 'biblioteca', label: 'Biblioteca e Materiais', icon: 'book-open', stage: 3, status: 'planned',
+            subtitle: 'PDFs, slides, artigos científicos, anotações e resumos fiéis às fontes.',
+            features: [
+              'Upload e organização por disciplina, professor e assunto',
+              'Leitor de PDF integrado com anotações vinculadas',
+              'Pesquisa dentro dos documentos enviados',
+              'Resumos inteligentes, extração de conceitos e tabelas',
+              'Organizador de artigos científicos e referências'
+            ]
+          },
+          {
+            id: 'estudos', label: 'Inteligência de Estudos', icon: 'brain-circuit', stage: 4, status: 'planned',
+            subtitle: 'Questões, simulados, flashcards, repetição espaçada e Pomodoro.',
+            features: [
+              'Banco de questões (5 alternativas, casos clínicos, discursivas, associação e asserção-razão)',
+              'Gerador de questões a partir de PDFs e slides',
+              'Flashcards automáticos e repetição espaçada',
+              'Revisão inteligente de erros e modo oral',
+              'Cronômetro Pomodoro integrado ao histórico'
+            ]
+          },
+          {
+            id: 'aprendizado', label: 'Aprendizado Médico', icon: 'heart-pulse', stage: 6, status: 'planned',
+            subtitle: 'Fisiopatologia, anatomia, farmacologia, raciocínio clínico e paciente virtual.',
+            features: [
+              'Fluxo Causa → Fisiopatologia → Alterações → Manifestações → Diagnóstico → Tratamento',
+              'Atlas anatômico por sistemas e farmacologia',
+              'Comparador de doenças e diagnósticos diferenciais',
+              'Treinador de anamnese e simulador de pacientes virtuais'
+            ]
+          },
+          {
+            id: 'desempenho', label: 'Desempenho e Evolução', icon: 'bar-chart-3', stage: 7, status: 'planned',
+            subtitle: 'Gráficos reais de acertos, evolução, pontos fracos e plano adaptativo.',
+            features: [
+              'Percentual de acertos por disciplina e assunto',
+              'Histórico de simulados, notas e tempo de estudo',
+              'Ranking pessoal de dificuldades e plano adaptativo'
+            ]
+          },
+          {
+            id: 'ferramentas', label: 'Ferramentas Extras', icon: 'briefcase-medical', stage: 7, status: 'planned',
+            subtitle: 'OSCE, semiologia, diário de estágio e calculadoras educacionais.',
+            features: [
+              'Checklists de semiologia e habilidades práticas',
+              'Estações clínicas OSCE e diário de estágio',
+              'Calculadoras médicas educacionais'
+            ]
+          },
+          {
+            id: 'ia', label: 'Central de IA', icon: 'sparkles', stage: 5, status: 'planned',
+            subtitle: 'Camada de integração que conecta documentos, questões, revisões e plano.',
+            features: [
+              'Classificação automática de PDFs por disciplina',
+              'Respostas fundamentadas nas fontes do estudante',
+              'Avaliação de respostas discursivas e plano adaptativo'
+            ]
+          }
+        ],
+        system: [
+          { id: 'configuracoes', label: 'Configurações e Backup', icon: 'settings', stage: 1, status: 'live' }
+        ]
+      };
+
+      function uid(prefix = 'id') {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function defaultState() {
+        return {
+          theme: 'light',
+          sidebarCollapsed: false,
+          activeView: 'dashboard',
+          academicTab: 'disciplinas',
+          userProfile: { name: '', university: '', semester: '', dailyGoalHours: '' },
+          widgets: JSON.parse(JSON.stringify(DEFAULT_WIDGETS)),
+          scratchpad: '',
+          disciplines: [],
+          professors: [],
+          tasks: [],
+          assessments: [],
+          selectedDiscId: null,
+          lastBackup: null,
+          updatedAt: new Date().toISOString()
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('med_study_hub_v1');
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          const merged = Object.assign(defaultState(), parsed);
+          merged.userProfile = Object.assign(defaultState().userProfile, parsed.userProfile || {});
+          merged.disciplines = Array.isArray(parsed.disciplines) ? parsed.disciplines : [];
+          merged.professors = Array.isArray(parsed.professors) ? parsed.professors : [];
+          merged.tasks = Array.isArray(parsed.tasks) ? parsed.tasks : [];
+          merged.assessments = Array.isArray(parsed.assessments) ? parsed.assessments : [];
+          if (!Array.isArray(merged.widgets) || merged.widgets.length === 0) {
+            merged.widgets = JSON.parse(JSON.stringify(DEFAULT_WIDGETS));
+          }
+          return merged;
+        } catch {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+
+      function saveState(silent = true) {
+        state.updatedAt = new Date().toISOString();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const lbl = document.getElementById('persistence-label');
+          if (lbl) lbl.textContent = 'Salvo localmente';
+        } catch {
+          const lbl = document.getElementById('persistence-label');
+          if (lbl) lbl.textContent = 'Erro ao salvar';
+        }
+        if (!silent) showToast('Salvo com sucesso.');
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatDate(iso) {
+        if (!iso) return 'Sem data';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const el = document.createElement('div');
+        el.className = 'surface pointer-events-auto flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-xs font-medium fade-in';
+        el.style.boxShadow = 'var(--shadow-md)';
+        const color = type === 'error' ? '#ef4444' : 'var(--accent)';
+        el.innerHTML = `<span class="h-2 w-2 rounded-full shrink-0" style="background-color:${color};"></span><span>${escapeHtml(message)}</span>`;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2600);
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const icon = document.getElementById('theme-icon');
+        if (icon) icon.setAttribute('data-lucide', state.theme === 'dark' ? 'sun' : 'moon');
+        lucide.createIcons();
+      }
+
+      function findNavItem(id) {
+        return [...NAV_ITEMS.primary, ...NAV_ITEMS.modules, ...NAV_ITEMS.system].find(i => i.id === id) || NAV_ITEMS.primary[0];
+      }
+
+      function getDisc(id) {
+        return state.disciplines.find(d => d.id === id);
+      }
+
+      function getProf(id) {
+        return state.professors.find(p => p.id === id);
+      }
+
+      function calcDisciplineStats(disc) {
+        const asses = state.assessments.filter(a => a.disciplineId === disc.id);
+        let gradedWeight = 0;
+        let gradedSum = 0;
+        let pendingWeight = 0;
+        asses.forEach(a => {
+          const w = Number(a.weight) || 1;
+          if (a.grade !== '' && a.grade !== null && a.grade !== undefined && !Number.isNaN(Number(a.grade))) {
+            gradedWeight += w;
+            gradedSum += Number(a.grade) * w;
+          } else {
+            pendingWeight += w;
+          }
+        });
+        const avg = gradedWeight > 0 ? gradedSum / gradedWeight : null;
+        const minGrade = Number(disc.minGrade ?? 7);
+        let needed = null;
+        if (pendingWeight > 0) {
+          const targetTotal = minGrade * (gradedWeight + pendingWeight);
+          needed = (targetTotal - gradedSum) / pendingWeight;
+        }
+        const totalClasses = Number(disc.totalClasses) || 60;
+        const maxAbsPct = Number(disc.maxAbsencePct ?? 25);
+        const maxAbs = Math.floor((totalClasses * maxAbsPct) / 100);
+        const absences = Number(disc.absences) || 0;
+        const remainingAbs = maxAbs - absences;
+        const attendancePct = totalClasses > 0 ? Math.max(0, ((totalClasses - absences) / totalClasses) * 100) : 100;
+        return { avg, gradedWeight, pendingWeight, needed, maxAbs, absences, remainingAbs, attendancePct, totalAssessments: asses.length };
+      }
+
+      // Sidebar & Header
+      function renderSidebar() {
+        const renderGroup = (containerId, items) => {
+          const el = document.getElementById(containerId);
+          if (!el) return;
+          el.innerHTML = items.map(item => {
+            const active = state.activeView === item.id;
+            const badge = item.status === 'live'
+              ? `<span class="nav-badge badge-accent rounded-full px-1.5 py-0.5 text-[10px] font-semibold">Ativo</span>`
+              : `<span class="nav-badge rounded-full px-1.5 py-0.5 text-[10px] font-medium" style="background-color: var(--bg-subtle); color: var(--text-muted);">E${item.stage}</span>`;
+            return `
+              <button data-nav="${item.id}" class="nav-item ${active ? 'active' : ''} flex w-full items-center justify-between gap-2.5 px-2.5 py-2 text-left text-xs font-medium">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="${item.icon}" class="h-4 w-4 shrink-0"></i>
+                  <span class="nav-label truncate">${escapeHtml(item.label)}</span>
+                </span>
+                ${badge}
+              </button>
+            `;
+          }).join('');
+          el.querySelectorAll('[data-nav]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.activeView = btn.dataset.nav;
+              saveState(true);
+              closeMobileSidebar();
+              renderAll();
+            });
+          });
+        };
+        renderGroup('nav-primary', NAV_ITEMS.primary);
+        renderGroup('nav-modules', NAV_ITEMS.modules);
+        renderGroup('nav-system', NAV_ITEMS.system);
+
+        const sidebar = document.getElementById('sidebar');
+        const collapseIcon = document.getElementById('collapse-icon');
+        if (sidebar) sidebar.classList.toggle('collapsed', !!state.sidebarCollapsed);
+        if (collapseIcon) collapseIcon.setAttribute('data-lucide', state.sidebarCollapsed ? 'panel-left-open' : 'panel-left-close');
+      }
+
+      function renderHeader() {
+        const current = findNavItem(state.activeView);
+        const titleEl = document.getElementById('header-title');
+        const subEl = document.getElementById('header-subtitle');
+        const custBtn = document.getElementById('btn-customize-dashboard');
+        const initialsEl = document.getElementById('profile-initials');
+
+        if (titleEl) titleEl.textContent = current.label;
+        if (subEl) {
+          if (current.id === 'dashboard') {
+            subEl.textContent = state.userProfile.university
+              ? `${state.userProfile.university}${state.userProfile.semester ? ' · ' + state.userProfile.semester : ''}`
+              : 'Tudo editável · Dados salvos localmente';
+          } else if (current.id === 'academico') {
+            subEl.textContent = 'Disciplinas, professores, tarefas, provas, notas e faltas';
+          } else if (current.id === 'configuracoes') {
+            subEl.textContent = 'Perfil, tema, exportação e recuperação de dados';
+          } else {
+            subEl.textContent = `Previsto para Etapa ${current.stage}`;
+          }
+        }
+        if (custBtn) custBtn.style.display = current.id === 'dashboard' ? 'flex' : 'none';
+        if (initialsEl) {
+          const name = (state.userProfile.name || '').trim();
+          initialsEl.textContent = name ? name.charAt(0).toUpperCase() : 'M';
+        }
+      }
+
+      // Dashboard
+      function renderDashboardWidget(widgetId) {
+        const profile = state.userProfile;
+        const firstName = (profile.name || '').trim().split(/\s+/)[0];
+        const pendingTasks = state.tasks.filter(t => !t.done);
+        const gradedAsses = state.assessments.filter(a => a.grade !== '' && a.grade !== null && a.grade !== undefined);
+        const generalAvg = gradedAsses.length > 0
+          ? (gradedAsses.reduce((s, a) => s + Number(a.grade), 0) / gradedAsses.length).toFixed(1)
+          : '—';
+        const absAlerts = state.disciplines.filter(d => calcDisciplineStats(d).remainingAbs <= 2).length;
+
+        if (widgetId === 'welcome') {
+          return `
+            <section class="surface rounded-2xl p-5 sm:p-6">
+              <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div class="space-y-1.5">
+                  <div class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium badge-accent">
+                    <i data-lucide="check-circle-2" class="h-3.5 w-3.5"></i>
+                    Edição completa liberada · Etapas 1 e 2
+                  </div>
+                  <h2 class="text-xl font-bold tracking-tight">${firstName ? `Olá, ${escapeHtml(firstName)}` : 'Bem-vindo ao MED STUDY HUB'}</h2>
+                  <p class="text-sm max-w-2xl leading-relaxed" style="color: var(--text-secondary);">
+                    Adicione e edite suas disciplinas, professores, conteúdos, tarefas, provas, notas e faltas direto em <strong>Organização Acadêmica</strong>. Tudo atualiza aqui automaticamente.
+                  </p>
+                </div>
+                <div class="flex shrink-0 flex-wrap gap-2">
+                  <button data-goto-academic="disciplinas" class="btn-primary inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold">
+                    <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+                    Gerenciar disciplinas
+                  </button>
+                  <button data-action="open-profile" class="surface-subtle inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium hover:opacity-85 transition">
+                    <i data-lucide="user-pen" class="h-3.5 w-3.5"></i>
+                    ${profile.name ? 'Editar perfil' : 'Configurar perfil'}
+                  </button>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        if (widgetId === 'overview') {
+          return `
+            <section class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <button data-goto-academic="disciplinas" class="surface rounded-2xl p-4 text-left hover:opacity-90 transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-medium" style="color: var(--text-muted);">Disciplinas</span>
+                  <i data-lucide="book-marked" class="h-4 w-4" style="color: var(--accent);"></i>
+                </div>
+                <div class="mt-2.5 text-2xl font-bold tracking-tight">${state.disciplines.length}</div>
+                <div class="mt-1 text-[11px]" style="color: var(--text-secondary);">${state.professors.length} professor(es)</div>
+              </button>
+              <button data-goto-academic="tarefas" class="surface rounded-2xl p-4 text-left hover:opacity-90 transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-medium" style="color: var(--text-muted);">Tarefas pendentes</span>
+                  <i data-lucide="check-square" class="h-4 w-4" style="color: var(--accent);"></i>
+                </div>
+                <div class="mt-2.5 text-2xl font-bold tracking-tight">${pendingTasks.length}</div>
+                <div class="mt-1 text-[11px]" style="color: var(--text-secondary);">${state.tasks.length - pendingTasks.length} concluída(s)</div>
+              </button>
+              <button data-goto-academic="notas" class="surface rounded-2xl p-4 text-left hover:opacity-90 transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-medium" style="color: var(--text-muted);">Média geral</span>
+                  <i data-lucide="award" class="h-4 w-4" style="color: var(--accent);"></i>
+                </div>
+                <div class="mt-2.5 text-2xl font-bold tracking-tight">${generalAvg}</div>
+                <div class="mt-1 text-[11px]" style="color: var(--text-secondary);">${gradedAsses.length} nota(s) lançada(s)</div>
+              </button>
+              <button data-goto-academic="frequencia" class="surface rounded-2xl p-4 text-left hover:opacity-90 transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-medium" style="color: var(--text-muted);">Alertas de falta</span>
+                  <i data-lucide="alert-circle" class="h-4 w-4" style="color: ${absAlerts > 0 ? '#ef4444' : 'var(--accent)'};"></i>
+                </div>
+                <div class="mt-2.5 text-2xl font-bold tracking-tight">${absAlerts}</div>
+                <div class="mt-1 text-[11px]" style="color: var(--text-secondary);">${absAlerts > 0 ? 'Perto do limite' : 'Frequência tranquila'}</div>
+              </button>
+            </section>
+          `;
+        }
+
+        if (widgetId === 'upcoming') {
+          const nextAsses = [...state.assessments]
+            .filter(a => a.date)
+            .sort((a, b) => a.date.localeCompare(b.date))
+            .slice(0, 4);
+          const nextTasks = [...pendingTasks].slice(0, 4);
+
+          return `
+            <section class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+              <div class="surface rounded-2xl p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-sm font-semibold">Próximas Avaliações</h3>
+                  <button data-goto-academic="notas" class="text-[11px] font-medium hover:underline" style="color: var(--accent-text);">Ver todas</button>
+                </div>
+                ${nextAsses.length === 0
+                  ? `<div class="surface-subtle rounded-xl p-4 text-center text-xs" style="color: var(--text-muted);">Nenhuma prova ou trabalho cadastrado ainda.</div>`
+                  : `<div class="space-y-2">${nextAsses.map(a => {
+                      const d = getDisc(a.disciplineId);
+                      return `
+                        <div class="surface-subtle flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5">
+                          <div class="min-w-0">
+                            <div class="text-xs font-semibold truncate">${escapeHtml(a.title)}</div>
+                            <div class="text-[11px] truncate" style="color: var(--text-muted);">${d ? escapeHtml(d.name) : 'Sem disciplina'} · ${escapeHtml(a.type)}</div>
+                          </div>
+                          <span class="rounded-md px-2 py-0.5 text-[11px] font-medium shrink-0" style="background-color: var(--bg-surface); border: 1px solid var(--border-color);">${formatDate(a.date)}</span>
+                        </div>
+                      `;
+                    }).join('')}</div>`
+                }
+              </div>
+
+              <div class="surface rounded-2xl p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-sm font-semibold">Tarefas Pendentes</h3>
+                  <button data-goto-academic="tarefas" class="text-[11px] font-medium hover:underline" style="color: var(--accent-text);">Gerenciar</button>
+                </div>
+                ${nextTasks.length === 0
+                  ? `<div class="surface-subtle rounded-xl p-4 text-center text-xs" style="color: var(--text-muted);">Nenhuma tarefa pendente no momento.</div>`
+                  : `<div class="space-y-2">${nextTasks.map(t => {
+                      const pColor = t.priority === 'alta' ? '#ef4444' : t.priority === 'media' ? '#d97706' : 'var(--accent)';
+                      return `
+                        <div class="surface-subtle flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5">
+                          <button data-toggle-task="${t.id}" class="flex items-center gap-2.5 min-w-0 text-left flex-1">
+                            <span class="h-4 w-4 rounded border shrink-0 flex items-center justify-center" style="border-color: var(--border-strong);"></span>
+                            <span class="text-xs font-medium truncate">${escapeHtml(t.title)}</span>
+                          </button>
+                          <span class="text-[10px] font-semibold uppercase shrink-0" style="color:${pColor};">${t.priority}</span>
+                        </div>
+                      `;
+                    }).join('')}</div>`
+                }
+              </div>
+            </section>
+          `;
+        }
+
+        if (widgetId === 'quick_actions') {
+          return `
+            <section class="surface rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3.5">
+                <h3 class="text-sm font-semibold">Ações Rápidas</h3>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+                <button data-action="new-disc" class="surface-subtle flex flex-col items-start rounded-xl p-3.5 text-left hover:opacity-90 transition">
+                  <div class="flex h-8 w-8 items-center justify-center rounded-lg mb-2" style="background-color: var(--accent-soft); color: var(--accent-text);"><i data-lucide="book-plus" class="h-4 w-4"></i></div>
+                  <div class="text-xs font-semibold">Nova disciplina</div>
+                  <div class="text-[11px]" style="color: var(--text-muted);">Adicionar matéria</div>
+                </button>
+                <button data-action="new-task" class="surface-subtle flex flex-col items-start rounded-xl p-3.5 text-left hover:opacity-90 transition">
+                  <div class="flex h-8 w-8 items-center justify-center rounded-lg mb-2" style="background-color: var(--accent-soft); color: var(--accent-text);"><i data-lucide="list-plus" class="h-4 w-4"></i></div>
+                  <div class="text-xs font-semibold">Nova tarefa</div>
+                  <div class="text-[11px]" style="color: var(--text-muted);">Criar pendência</div>
+                </button>
+                <button data-action="new-assessment" class="surface-subtle flex flex-col items-start rounded-xl p-3.5 text-left hover:opacity-90 transition">
+                  <div class="flex h-8 w-8 items-center justify-center rounded-lg mb-2" style="background-color: var(--accent-soft); color: var(--accent-text);"><i data-lucide="calendar-plus" class="h-4 w-4"></i></div>
+                  <div class="text-xs font-semibold">Nova avaliação</div>
+                  <div class="text-[11px]" style="color: var(--text-muted);">Prova ou trabalho</div>
+                </button>
+                <button data-action="new-prof" class="surface-subtle flex flex-col items-start rounded-xl p-3.5 text-left hover:opacity-90 transition">
+                  <div class="flex h-8 w-8 items-center justify-center rounded-lg mb-2" style="background-color: var(--accent-soft); color: var(--accent-text);"><i data-lucide="user-plus" class="h-4 w-4"></i></div>
+                  <div class="text-xs font-semibold">Novo professor</div>
+                  <div class="text-[11px]" style="color: var(--text-muted);">Perfil de prova</div>
+                </button>
+              </div>
+            </section>
+          `;
+        }
+
+        if (widgetId === 'scratchpad') {
+          return `
+            <section class="surface rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-2.5">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="sticky-note" class="h-4 w-4" style="color: var(--accent);"></i>
+                  <h3 class="text-sm font-semibold">Bloco de Notas Rápidas</h3>
+                </div>
+                <span class="text-[11px]" style="color: var(--text-muted);" id="scratchpad-status">Salvo automaticamente</span>
+              </div>
+              <textarea id="scratchpad-input" rows="4" placeholder="Anote metas do semestre, dúvidas para aula ou lembretes rápidos..." class="input-field resize-y leading-relaxed">${escapeHtml(state.scratchpad)}</textarea>
+            </section>
+          `;
+        }
+
+        return '';
+      }
+
+      function renderDashboard() {
+        const visible = state.widgets.filter(w => w.visible);
+        if (visible.length === 0) {
+          return `
+            <div class="surface rounded-2xl p-10 text-center">
+              <h3 class="text-sm font-semibold">Todos os blocos estão ocultos</h3>
+              <button data-action="open-customize" class="btn-primary mt-4 rounded-xl px-4 py-2 text-xs font-semibold">Personalizar dashboard</button>
+            </div>
+          `;
+        }
+        return `<div class="space-y-4 sm:space-y-5">${visible.map(w => renderDashboardWidget(w.id)).join('')}</div>`;
+      }
+
+      // Academic Module (Etapa 2 - Full CRUD)
+      function renderAcademic() {
+        const tabs = [
+          { id: 'disciplinas', label: 'Disciplinas e Conteúdos', icon: 'book-marked' },
+          { id: 'tarefas', label: 'Tarefas', icon: 'check-square' },
+          { id: 'notas', label: 'Provas e Notas', icon: 'award' },
+          { id: 'frequencia', label: 'Faltas e Frequência', icon: 'calendar-check' },
+          { id: 'professores', label: 'Professores', icon: 'users' }
+        ];
+
+        const tabBar = `
+          <div class="flex items-center gap-1 overflow-x-auto rounded-xl p-1 surface-subtle">
+            ${tabs.map(t => `
+              <button data-acad-tab="${t.id}" class="tab-btn ${state.academicTab === t.id ? 'active' : ''} inline-flex items-center gap-1.5">
+                <i data-lucide="${t.icon}" class="h-3.5 w-3.5"></i>
+                ${t.label}
+              </button>
+            `).join('')}
+          </div>
+        `;
+
+        let body = '';
+        if (state.academicTab === 'disciplinas') body = renderTabDisciplines();
+        else if (state.academicTab === 'tarefas') body = renderTabTasks();
+        else if (state.academicTab === 'notas') body = renderTabGrades();
+        else if (state.academicTab === 'frequencia') body = renderTabAttendance();
+        else if (state.academicTab === 'professores') body = renderTabProfessors();
+
+        return `<div class="space-y-4 fade-in">${tabBar}${body}</div>`;
+      }
+
+      function renderTabDisciplines() {
+        const header = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-semibold">Disciplinas (${state.disciplines.length})</h2>
+              <p class="text-xs" style="color: var(--text-muted);">Cadastre suas matérias e organize os conteúdos de cada uma.</p>
+            </div>
+            <button data-action="new-disc" class="btn-primary inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold">
+              <i data-lucide="plus" class="h-3.5 w-3.5"></i> Nova disciplina
+            </button>
+          </div>
+        `;
+
+        if (state.disciplines.length === 0) {
+          return `${header}
+            <div class="surface rounded-2xl p-10 text-center">
+              <i data-lucide="book-open" class="mx-auto h-8 w-8 mb-3" style="color: var(--text-muted);"></i>
+              <h3 class="text-sm font-semibold">Nenhuma disciplina cadastrada</h3>
+              <p class="mt-1 text-xs" style="color: var(--text-secondary);">Adicione sua primeira disciplina para controlar conteúdos, notas e faltas.</p>
+              <button data-action="new-disc" class="btn-primary mt-4 rounded-xl px-4 py-2 text-xs font-semibold">Cadastrar disciplina</button>
+            </div>
+          `;
+        }
+
+        const cards = state.disciplines.map(d => {
+          const prof = getProf(d.professorId);
+          const stats = calcDisciplineStats(d);
+          const topics = Array.isArray(d.topics) ? d.topics : [];
+          const doneTopics = topics.filter(t => t.done).length;
+          return `
+            <div class="surface rounded-2xl p-5 flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="h-3 w-3 rounded-full shrink-0" style="background-color:${d.color || '#0f766e'};"></span>
+                  <div class="min-w-0">
+                    <h3 class="text-sm font-semibold truncate">${escapeHtml(d.name)}</h3>
+                    <div class="text-[11px] truncate" style="color: var(--text-muted);">${prof ? escapeHtml(prof.name) : 'Sem professor vinculado'} · Média mín. ${d.minGrade ?? 7}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button data-edit-disc="${d.id}" class="btn-ghost rounded-lg p-1.5" title="Editar"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
+                  <button data-del-disc="${d.id}" class="btn-ghost rounded-lg p-1.5 hover:text-red-500" title="Excluir"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="surface-subtle rounded-xl p-2">
+                  <div class="text-[10px]" style="color: var(--text-muted);">Média atual</div>
+                  <div class="text-xs font-bold mt-0.5">${stats.avg !== null ? stats.avg.toFixed(1) : '—'}</div>
+                </div>
+                <div class="surface-subtle rounded-xl p-2">
+                  <div class="text-[10px]" style="color: var(--text-muted);">Faltas</div>
+                  <div class="text-xs font-bold mt-0.5">${stats.absences}/${stats.maxAbs}</div>
+                </div>
+                <div class="surface-subtle rounded-xl p-2">
+                  <div class="text-[10px]" style="color: var(--text-muted);">Conteúdos</div>
+                  <div class="text-xs font-bold mt-0.5">${doneTopics}/${topics.length}</div>
+                </div>
+              </div>
+
+              <!-- Inline Topics Editor -->
+              <div class="pt-2 space-y-2" style="border-top: 1px solid var(--border-color);">
+                <div class="flex gap-2">
+                  <input type="text" data-topic-input="${d.id}" placeholder="Adicionar assunto/conteúdo..." class="input-field py-1.5 text-xs" />
+                  <button data-add-topic="${d.id}" class="btn-primary rounded-lg px-3 py-1.5 text-xs font-semibold shrink-0">+</button>
+                </div>
+                ${topics.length > 0 ? `
+                  <div class="space-y-1 max-h-40 overflow-y-auto">
+                    ${topics.map(t => `
+                      <div class="flex items-center justify-between gap-2 rounded-lg px-2 py-1 text-xs" style="background-color: var(--bg-subtle);">
+                        <button data-toggle-topic="${d.id}::${t.id}" class="flex items-center gap-2 text-left flex-1 min-w-0">
+                          <span class="h-3.5 w-3.5 rounded border shrink-0 flex items-center justify-center ${t.done ? 'bg-teal-600 border-teal-600 text-white' : ''}" style="border-color: ${t.done ? '#0d9488' : 'var(--border-strong)'};">${t.done ? '✓' : ''}</span>
+                          <span class="truncate ${t.done ? 'line-through opacity-60' : ''}">${escapeHtml(t.title)}</span>
+                        </button>
+                        <button data-del-topic="${d.id}::${t.id}" class="text-[11px] opacity-50 hover:opacity-100 hover:text-red-500">✕</button>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `${header}<div class="grid grid-cols-1 gap-4 md:grid-cols-2">${cards}</div>`;
+      }
+
+      function renderTabTasks() {
+        const header = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-semibold">Lista de Tarefas (${state.tasks.length})</h2>
+              <p class="text-xs" style="color: var(--text-muted);">Organize pendências com prioridade e prazo.</p>
+            </div>
+            <button data-action="new-task" class="btn-primary inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold">
+              <i data-lucide="plus" class="h-3.5 w-3.5"></i> Nova tarefa
+            </button>
+          </div>
+        `;
+
+        if (state.tasks.length === 0) {
+          return `${header}
+            <div class="surface rounded-2xl p-10 text-center">
+              <i data-lucide="check-square" class="mx-auto h-8 w-8 mb-3" style="color: var(--text-muted);"></i>
+              <h3 class="text-sm font-semibold">Nenhuma tarefa cadastrada</h3>
+              <button data-action="new-task" class="btn-primary mt-4 rounded-xl px-4 py-2 text-xs font-semibold">Adicionar tarefa</button>
+            </div>
+          `;
+        }
+
+        const sorted = [...state.tasks].sort((a, b) => Number(a.done) - Number(b.done));
+        return `${header}
+          <div class="surface rounded-2xl divide-y" style="border-color: var(--border-color);">
+            ${sorted.map(t => {
+              const d = getDisc(t.disciplineId);
+              const pBadge = t.priority === 'alta'
+                ? `<span class="rounded-md px-2 py-0.5 text-[10px] font-semibold bg-red-500/10 text-red-500">Alta</span>`
+                : t.priority === 'media'
+                  ? `<span class="rounded-md px-2 py-0.5 text-[10px] font-semibold bg-amber-500/10 text-amber-600">Média</span>`
+                  : `<span class="rounded-md px-2 py-0.5 text-[10px] font-semibold badge-accent">Baixa</span>`;
+              return `
+                <div class="flex items-center justify-between gap-3 p-4">
+                  <button data-toggle-task="${t.id}" class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                    <span class="h-5 w-5 rounded-md border shrink-0 flex items-center justify-center text-xs ${t.done ? 'bg-teal-600 border-teal-600 text-white' : ''}" style="border-color: ${t.done ? '#0d9488' : 'var(--border-strong)'};">${t.done ? '✓' : ''}</span>
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold truncate ${t.done ? 'line-through opacity-50' : ''}">${escapeHtml(t.title)}</div>
+                      <div class="text-[11px] truncate" style="color: var(--text-muted);">${d ? escapeHtml(d.name) : 'Geral'} · ${formatDate(t.dueDate)}</div>
+                    </div>
+                  </button>
+                  <div class="flex items-center gap-2 shrink-0">
+                    ${pBadge}
+                    <button data-edit-task="${t.id}" class="btn-ghost rounded-lg p-1.5"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
+                    <button data-del-task="${t.id}" class="btn-ghost rounded-lg p-1.5 hover:text-red-500"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderTabGrades() {
+        const header = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-semibold">Provas, Trabalhos e Notas</h2>
+              <p class="text-xs" style="color: var(--text-muted);">Cálculo automático da média e de quanto precisa tirar para aprovar.</p>
+            </div>
+            <button data-action="new-assessment" class="btn-primary inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold">
+              <i data-lucide="plus" class="h-3.5 w-3.5"></i> Nova avaliação
+            </button>
+          </div>
+        `;
+
+        if (state.disciplines.length === 0) {
+          return `${header}
+            <div class="surface rounded-2xl p-8 text-center text-xs" style="color: var(--text-secondary);">
+              Cadastre ao menos uma disciplina primeiro para lançar provas e notas.
+              <div class="mt-3"><button data-action="new-disc" class="btn-primary rounded-xl px-4 py-2 text-xs font-semibold">Cadastrar disciplina</button></div>
+            </div>
+          `;
+        }
+
+        const summaryCards = state.disciplines.map(d => {
+          const st = calcDisciplineStats(d);
+          let statusTxt = 'Sem avaliações';
+          if (st.totalAssessments > 0) {
+            if (st.needed !== null) {
+              statusTxt = st.needed <= 0
+                ? 'Já aprovado na média!'
+                : st.needed > 10
+                  ? `Precisa de ${st.needed.toFixed(1)} (acima de 10)`
+                  : `Precisa de ${st.needed.toFixed(1)} nas pendentes`;
+            } else if (st.avg !== null) {
+              statusTxt = st.avg >= (Number(d.minGrade ?? 7)) ? 'Aprovado' : 'Abaixo da média';
+            }
+          }
+          return `
+            <div class="surface rounded-2xl p-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-semibold truncate">${escapeHtml(d.name)}</div>
+                <span class="text-sm font-bold">${st.avg !== null ? st.avg.toFixed(1) : '—'}</span>
+              </div>
+              <div class="text-[11px] mt-1" style="color: var(--text-muted);">Meta: ${d.minGrade ?? 7} · ${statusTxt}</div>
+            </div>
+          `;
+        }).join('');
+
+        const table = state.assessments.length === 0
+          ? `<div class="surface rounded-2xl p-8 text-center text-xs" style="color: var(--text-muted);">Nenhuma avaliação cadastrada.</div>`
+          : `
+            <div class="surface rounded-2xl overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead style="background-color: var(--bg-subtle); color: var(--text-muted);">
+                  <tr>
+                    <th class="px-4 py-3 font-medium">Avaliação</th>
+                    <th class="px-4 py-3 font-medium">Disciplina</th>
+                    <th class="px-4 py-3 font-medium">Data</th>
+                    <th class="px-4 py-3 font-medium">Peso</th>
+                    <th class="px-4 py-3 font-medium">Nota</th>
+                    <th class="px-4 py-3 font-medium text-right">Ações</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y" style="border-color: var(--border-color);">
+                  ${[...state.assessments].sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999')).map(a => {
+                    const d = getDisc(a.disciplineId);
+                    return `
+                      <tr>
+                        <td class="px-4 py-3 font-medium">${escapeHtml(a.title)} <span class="text-[10px]" style="color: var(--text-muted);">(${escapeHtml(a.type)})</span></td>
+                        <td class="px-4 py-3">${d ? escapeHtml(d.name) : '—'}</td>
+                        <td class="px-4 py-3">${formatDate(a.date)}</td>
+                        <td class="px-4 py-3">${a.weight ?? 1}</td>
+                        <td class="px-4 py-3">
+                          <input type="number" min="0" max="10" step="0.1" data-quick-grade="${a.id}" value="${a.grade ?? ''}" placeholder="—" class="input-field w-20 py-1 px-2 text-xs" />
+                        </td>
+                        <td class="px-4 py-3 text-right whitespace-nowrap">
+                          <button data-edit-ass="${a.id}" class="btn-ghost rounded-lg p-1.5"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
+                          <button data-del-ass="${a.id}" class="btn-ghost rounded-lg p-1.5 hover:text-red-500"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+
+        return `${header}<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">${summaryCards}</div>${table}`;
+      }
+
+      function renderTabAttendance() {
+        const header = `
+          <div>
+            <h2 class="text-sm font-semibold">Controle de Faltas e Frequência</h2>
+            <p class="text-xs" style="color: var(--text-muted);">Use + e − para atualizar faltas e acompanhar seu limite automaticamente.</p>
+          </div>
+        `;
+
+        if (state.disciplines.length === 0) {
+          return `${header}
+            <div class="surface rounded-2xl p-8 text-center text-xs" style="color: var(--text-secondary);">
+              Cadastre suas disciplinas primeiro para acompanhar faltas e frequência.
+            </div>
+          `;
+        }
+
+        const list = state.disciplines.map(d => {
+          const st = calcDisciplineStats(d);
+          const pctUsed = st.maxAbs > 0 ? Math.min(100, (st.absences / st.maxAbs) * 100) : 0;
+          const barColor = st.remainingAbs <= 0 ? '#ef4444' : st.remainingAbs <= 2 ? '#d97706' : 'var(--accent)';
+          return `
+            <div class="surface rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold truncate">${escapeHtml(d.name)}</div>
+                  <div class="text-[11px]" style="color: var(--text-muted);">${d.totalClasses || 60} aulas · Limite ${d.maxAbsencePct ?? 25}% (${st.maxAbs} faltas) · Frequência ${st.attendancePct.toFixed(1)}%</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button data-abs-dec="${d.id}" class="surface-subtle h-8 w-8 rounded-lg font-bold hover:opacity-80">−</button>
+                  <span class="w-8 text-center text-sm font-bold">${st.absences}</span>
+                  <button data-abs-inc="${d.id}" class="btn-primary h-8 w-8 rounded-lg font-bold">+</button>
+                </div>
+              </div>
+              <div class="h-2 w-full rounded-full overflow-hidden" style="background-color: var(--bg-subtle);">
+                <div class="h-full rounded-full transition-all" style="width:${pctUsed}%; background-color:${barColor};"></div>
+              </div>
+              <div class="text-xs font-medium" style="color: ${st.remainingAbs <= 2 ? barColor : 'var(--text-secondary)'};">
+                ${st.remainingAbs < 0
+                  ? `Ultrapassou o limite em ${Math.abs(st.remainingAbs)} falta(s)!`
+                  : st.remainingAbs === 0
+                    ? 'Você está exatamente no limite de faltas.'
+                    : `Ainda pode faltar ${st.remainingAbs} aula(s).`}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `${header}<div class="grid grid-cols-1 gap-4 md:grid-cols-2">${list}</div>`;
+      }
+
+      function renderTabProfessors() {
+        const header = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-semibold">Professores (${state.professors.length})</h2>
+              <p class="text-xs" style="color: var(--text-muted);">Registre contato e como cada professor costuma cobrar nas provas.</p>
+            </div>
+            <button data-action="new-prof" class="btn-primary inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold">
+              <i data-lucide="plus" class="h-3.5 w-3.5"></i> Novo professor
+            </button>
+          </div>
+        `;
+
+        if (state.professors.length === 0) {
+          return `${header}
+            <div class="surface rounded-2xl p-10 text-center">
+              <i data-lucide="users" class="mx-auto h-8 w-8 mb-3" style="color: var(--text-muted);"></i>
+              <h3 class="text-sm font-semibold">Nenhum professor cadastrado</h3>
+              <button data-action="new-prof" class="btn-primary mt-4 rounded-xl px-4 py-2 text-xs font-semibold">Adicionar professor</button>
+            </div>
+          `;
+        }
+
+        return `${header}
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            ${state.professors.map(p => `
+              <div class="surface rounded-2xl p-5 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="text-sm font-semibold">${escapeHtml(p.name)}</div>
+                    <div class="text-[11px]" style="color: var(--text-muted);">${p.email ? escapeHtml(p.email) : 'Sem contato cadastrado'}</div>
+                  </div>
+                  <div class="flex gap-1">
+                    <button data-edit-prof="${p.id}" class="btn-ghost rounded-lg p-1.5"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
+                    <button data-del-prof="${p.id}" class="btn-ghost rounded-lg p-1.5 hover:text-red-500"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
+                  </div>
+                </div>
+                ${p.notes ? `<div class="surface-subtle rounded-xl p-3 text-xs leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(p.notes)}</div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function renderPlannedModule(item) {
+        return `
+          <div class="space-y-5 fade-in">
+            <section class="surface rounded-2xl p-6">
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div class="space-y-2 max-w-2xl">
+                  <div class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium" style="background-color: var(--bg-subtle); color: var(--text-secondary);">
+                    <i data-lucide="layers" class="h-3.5 w-3.5"></i> Módulo programado · Etapa ${item.stage}
+                  </div>
+                  <h2 class="text-xl font-bold tracking-tight flex items-center gap-2.5">
+                    <i data-lucide="${item.icon}" class="h-5 w-5" style="color: var(--accent);"></i>
+                    ${escapeHtml(item.label)}
+                  </h2>
+                  <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">${escapeHtml(item.subtitle)}</p>
+                </div>
+                <button data-nav-card="academico" class="btn-primary inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold">
+                  <i data-lucide="calendar-days" class="h-3.5 w-3.5"></i> Ir para Organização Acadêmica
+                </button>
+              </div>
+            </section>
+            <section class="surface rounded-2xl p-6">
+              <h3 class="text-sm font-semibold mb-4">Previsto para este módulo</h3>
+              <ul class="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+                ${item.features.map(f => `
+                  <li class="surface-subtle flex items-start gap-2.5 rounded-xl px-3.5 py-3 text-xs leading-relaxed">
+                    <i data-lucide="check" class="h-3.5 w-3.5 mt-0.5 shrink-0" style="color: var(--accent);"></i>
+                    <span>${escapeHtml(f)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </section>
+          </div>
+        `;
+      }
+
+      function renderSettings() {
+        const lastBackupLabel = state.lastBackup
+          ? new Date(state.lastBackup).toLocaleString('pt-BR')
+          : 'Nenhum backup exportado ainda';
+        return `
+          <div class="space-y-5 max-w-3xl fade-in">
+            <section class="surface rounded-2xl p-5 sm:p-6 space-y-4">
+              <h2 class="text-base font-semibold">Aparência</h2>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="text-sm font-medium">Tema da interface</div>
+                  <div class="text-xs" style="color: var(--text-muted);">Modo claro ou escuro.</div>
+                </div>
+                <div class="flex rounded-xl p-1 surface-subtle">
+                  <button data-set-theme="light" class="rounded-lg px-3 py-1.5 text-xs font-medium transition ${state.theme === 'light' ? 'btn-primary' : 'btn-ghost'}">Claro</button>
+                  <button data-set-theme="dark" class="rounded-lg px-3 py-1.5 text-xs font-medium transition ${state.theme === 'dark' ? 'btn-primary' : 'btn-ghost'}">Escuro</button>
+                </div>
+              </div>
+            </section>
+            <section class="surface rounded-2xl p-5 sm:p-6 space-y-4">
+              <h2 class="text-base font-semibold">Backup e Recuperação</h2>
+              <div class="text-xs" style="color: var(--text-secondary);">Último backup: <strong>${escapeHtml(lastBackupLabel)}</strong></div>
+              <div class="flex flex-wrap gap-2.5">
+                <button data-action="export-backup" class="btn-primary inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold">
+                  <i data-lucide="download" class="h-3.5 w-3.5"></i> Exportar backup (.json)
+                </button>
+                <label class="surface-subtle inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-medium hover:opacity-85 transition">
+                  <i data-lucide="upload" class="h-3.5 w-3.5"></i> Importar backup (.json)
+                  <input type="file" id="input-import-backup" accept="application/json,.json" class="hidden" />
+                </label>
+                <button data-action="open-reset-confirm" class="rounded-xl px-4 py-2 text-xs font-medium text-red-500 transition hover:bg-red-500/10">Limpar dados locais</button>
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      // Main render & bind
+      function renderMain() {
+        const main = document.getElementById('main-content');
+        if (!main) return;
+        const current = findNavItem(state.activeView);
+
+        if (current.id === 'dashboard') main.innerHTML = renderDashboard();
+        else if (current.id === 'academico') main.innerHTML = renderAcademic();
+        else if (current.id === 'configuracoes') main.innerHTML = renderSettings();
+        else main.innerHTML = renderPlannedModule(current);
+
+        bindDynamicEvents(main);
+      }
+
+      function bindDynamicEvents(root) {
+        root.querySelectorAll('[data-nav-card]').forEach(btn => {
+          btn.addEventListener('click', () => { state.activeView = btn.dataset.navCard; saveState(true); renderAll(); });
+        });
+        root.querySelectorAll('[data-goto-academic]').forEach(btn => {
+          btn.addEventListener('click', () => { state.activeView = 'academico'; state.academicTab = btn.dataset.gotoAcademic; saveState(true); renderAll(); });
+        });
+        root.querySelectorAll('[data-acad-tab]').forEach(btn => {
+          btn.addEventListener('click', () => { state.academicTab = btn.dataset.acadTab; saveState(true); renderMain(); lucide.createIcons(); });
+        });
+
+        root.querySelectorAll('[data-action="open-profile"]').forEach(b => b.addEventListener('click', openProfileModal));
+        root.querySelectorAll('[data-action="open-customize"]').forEach(b => b.addEventListener('click', openCustomizeModal));
+        root.querySelectorAll('[data-action="export-backup"]').forEach(b => b.addEventListener('click', exportBackup));
+        root.querySelectorAll('[data-action="open-reset-confirm"]').forEach(b => b.addEventListener('click', () => openModal('modal-confirm-reset')));
+
+        root.querySelectorAll('[data-action="new-disc"]').forEach(b => b.addEventListener('click', () => openDisciplineModal()));
+        root.querySelectorAll('[data-action="new-prof"]').forEach(b => b.addEventListener('click', () => openProfessorModal()));
+        root.querySelectorAll('[data-action="new-task"]').forEach(b => b.addEventListener('click', () => openTaskModal()));
+        root.querySelectorAll('[data-action="new-assessment"]').forEach(b => b.addEventListener('click', () => openAssessmentModal()));
+
+        root.querySelectorAll('[data-edit-disc]').forEach(b => b.addEventListener('click', () => openDisciplineModal(b.dataset.editDisc)));
+        root.querySelectorAll('[data-del-disc]').forEach(b => b.addEventListener('click', () => {
+          const id = b.dataset.delDisc;
+          state.disciplines = state.disciplines.filter(d => d.id !== id);
+          state.assessments = state.assessments.filter(a => a.disciplineId !== id);
+          saveState(false); renderAll();
+        }));
+
+        root.querySelectorAll('[data-add-topic]').forEach(b => b.addEventListener('click', () => {
+          const discId = b.dataset.addTopic;
+          const inp = root.querySelector(`[data-topic-input="${discId}"]`);
+          const val = (inp?.value || '').trim();
+          if (!val) return;
+          const disc = getDisc(discId);
+          if (!disc) return;
+          if (!Array.isArray(disc.topics)) disc.topics = [];
+          disc.topics.push({ id: uid('top'), title: val, done: false });
+          saveState(true); renderMain(); lucide.createIcons();
+        }));
+        root.querySelectorAll('[data-topic-input]').forEach(inp => {
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              const btn = root.querySelector(`[data-add-topic="${inp.dataset.topicInput}"]`);
+              if (btn) btn.click();
+            }
+          });
+        });
+        root.querySelectorAll('[data-toggle-topic]').forEach(b => b.addEventListener('click', () => {
+          const [discId, topId] = b.dataset.toggleTopic.split('::');
+          const disc = getDisc(discId);
+          const t = disc?.topics?.find(x => x.id === topId);
+          if (t) t.done = !t.done;
+          saveState(true); renderMain(); lucide.createIcons();
+        }));
+        root.querySelectorAll('[data-del-topic]').forEach(b => b.addEventListener('click', () => {
+          const [discId, topId] = b.dataset.delTopic.split('::');
+          const disc = getDisc(discId);
+          if (disc && Array.isArray(disc.topics)) disc.topics = disc.topics.filter(x => x.id !== topId);
+          saveState(true); renderMain(); lucide.createIcons();
+        }));
+
+        root.querySelectorAll('[data-edit-prof]').forEach(b => b.addEventListener('click', () => openProfessorModal(b.dataset.editProf)));
+        root.querySelectorAll('[data-del-prof]').forEach(b => b.addEventListener('click', () => {
+          state.professors = state.professors.filter(p => p.id !== b.dataset.delProf);
+          saveState(false); renderAll();
+        }));
+
+        root.querySelectorAll('[data-toggle-task]').forEach(b => b.addEventListener('click', () => {
+          const t = state.tasks.find(x => x.id === b.dataset.toggleTask);
+          if (t) t.done = !t.done;
+          saveState(true); renderAll();
+        }));
+        root.querySelectorAll('[data-edit-task]').forEach(b => b.addEventListener('click', () => openTaskModal(b.dataset.editTask)));
+        root.querySelectorAll('[data-del-task]').forEach(b => b.addEventListener('click', () => {
+          state.tasks = state.tasks.filter(t => t.id !== b.dataset.delTask);
+          saveState(false); renderAll();
+        }));
+
+        root.querySelectorAll('[data-edit-ass]').forEach(b => b.addEventListener('click', () => openAssessmentModal(b.dataset.editAss)));
+        root.querySelectorAll('[data-del-ass]').forEach(b => b.addEventListener('click', () => {
+          state.assessments = state.assessments.filter(a => a.id !== b.dataset.delAss);
+          saveState(false); renderAll();
+        }));
+        root.querySelectorAll('[data-quick-grade]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const a = state.assessments.find(x => x.id === inp.dataset.quickGrade);
+            if (!a) return;
+            a.grade = inp.value === '' ? '' : Math.min(10, Math.max(0, Number(inp.value)));
+            saveState(true); renderMain(); lucide.createIcons();
+          });
+        });
+
+        root.querySelectorAll('[data-abs-inc]').forEach(b => b.addEventListener('click', () => {
+          const d = getDisc(b.dataset.absInc);
+          if (d) { d.absences = (Number(d.absences) || 0) + 1; saveState(true); renderMain(); lucide.createIcons(); }
+        }));
+        root.querySelectorAll('[data-abs-dec]').forEach(b => b.addEventListener('click', () => {
+          const d = getDisc(b.dataset.absDec);
+          if (d) { d.absences = Math.max(0, (Number(d.absences) || 0) - 1); saveState(true); renderMain(); lucide.createIcons(); }
+        }));
+
+        root.querySelectorAll('[data-set-theme]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.theme = btn.dataset.setTheme;
+            saveState(true); applyTheme(); renderMain();
+          });
+        });
+
+        const scratch = document.getElementById('scratchpad-input');
+        if (scratch) {
+          let timer = null;
+          scratch.addEventListener('input', () => {
+            state.scratchpad = scratch.value;
+            const st = document.getElementById('scratchpad-status');
+            if (st) st.textContent = 'Salvando...';
+            clearTimeout(timer);
+            timer = setTimeout(() => { saveState(true); if (st) st.textContent = 'Salvo automaticamente'; }, 300);
+          });
+        }
+
+        const importInput = document.getElementById('input-import-backup');
+        if (importInput) {
+          importInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              try {
+                const parsed = JSON.parse(String(reader.result));
+                if (typeof parsed !== 'object' || parsed === null) throw new Error();
+                state = Object.assign(defaultState(), parsed);
+                saveState(true); applyTheme(); renderAll();
+                showToast('Backup restaurado com sucesso.');
+              } catch { showToast('Arquivo de backup inválido.', 'error'); }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+          });
+        }
+      }
+
+      function renderAll() {
+        renderSidebar();
+        renderHeader();
+        renderMain();
+        lucide.createIcons();
+      }
+
+      // Modals
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) { el.classList.remove('hidden'); el.classList.add('flex'); }
+      }
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+      }
+
+      function populateProfSelect(selectId, selectedId = '') {
+        const sel = document.getElementById(selectId);
+        if (!sel) return;
+        sel.innerHTML = `<option value="">Nenhum</option>` + state.professors.map(p => `<option value="${p.id}" ${p.id === selectedId ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
+      }
+      function populateDiscSelect(selectId, selectedId = '', required = false) {
+        const sel = document.getElementById(selectId);
+        if (!sel) return;
+        sel.innerHTML = (required ? `<option value="">Selecionar...</option>` : `<option value="">Geral</option>`) +
+          state.disciplines.map(d => `<option value="${d.id}" ${d.id === selectedId ? 'selected' : ''}>${escapeHtml(d.name)}</option>`).join('');
+      }
+
+      function openDisciplineModal(editId = null) {
+        const d = editId ? getDisc(editId) : null;
+        document.getElementById('discipline-modal-title').textContent = d ? 'Editar Disciplina' : 'Nova Disciplina';
+        document.getElementById('disc-id').value = d ? d.id : '';
+        document.getElementById('disc-name').value = d ? d.name : '';
+        document.getElementById('disc-color').value = d ? (d.color || '#0f766e') : '#0f766e';
+        document.getElementById('disc-total-classes').value = d ? (d.totalClasses || 60) : 60;
+        document.getElementById('disc-max-abs').value = d ? (d.maxAbsencePct ?? 25) : 25;
+        document.getElementById('disc-min-grade').value = d ? (d.minGrade ?? 7) : 7;
+        populateProfSelect('disc-prof', d ? d.professorId : '');
+        openModal('modal-discipline');
+      }
+
+      function openProfessorModal(editId = null) {
+        const p = editId ? getProf(editId) : null;
+        document.getElementById('prof-modal-title').textContent = p ? 'Editar Professor' : 'Novo Professor';
+        document.getElementById('prof-id').value = p ? p.id : '';
+        document.getElementById('prof-name').value = p ? p.name : '';
+        document.getElementById('prof-email').value = p ? (p.email || '') : '';
+        document.getElementById('prof-notes').value = p ? (p.notes || '') : '';
+        openModal('modal-professor');
+      }
+
+      function openTaskModal(editId = null) {
+        const t = editId ? state.tasks.find(x => x.id === editId) : null;
+        document.getElementById('task-modal-title').textContent = t ? 'Editar Tarefa' : 'Nova Tarefa';
+        document.getElementById('task-id').value = t ? t.id : '';
+        document.getElementById('task-title').value = t ? t.title : '';
+        document.getElementById('task-priority').value = t ? t.priority : 'media';
+        document.getElementById('task-due').value = t ? (t.dueDate || '') : '';
+        populateDiscSelect('task-disc', t ? t.disciplineId : '', false);
+        openModal('modal-task');
+      }
+
+      function openAssessmentModal(editId = null) {
+        if (state.disciplines.length === 0) {
+          showToast('Cadastre uma disciplina primeiro.', 'error');
+          openDisciplineModal();
+          return;
+        }
+        const a = editId ? state.assessments.find(x => x.id === editId) : null;
+        document.getElementById('assessment-modal-title').textContent = a ? 'Editar Avaliação' : 'Nova Avaliação';
+        document.getElementById('ass-id').value = a ? a.id : '';
+        document.getElementById('ass-title').value = a ? a.title : '';
+        document.getElementById('ass-type').value = a ? (a.type || 'Prova') : 'Prova';
+        document.getElementById('ass-date').value = a ? (a.date || '') : '';
+        document.getElementById('ass-weight').value = a ? (a.weight ?? 1) : 1;
+        document.getElementById('ass-grade').value = a && a.grade !== '' && a.grade !== null ? a.grade : '';
+        populateDiscSelect('ass-disc', a ? a.disciplineId : state.disciplines[0].id, true);
+        openModal('modal-assessment');
+      }
+
+      function openProfileModal() {
+        document.getElementById('input-user-name').value = state.userProfile.name || '';
+        document.getElementById('input-user-uni').value = state.userProfile.university || '';
+        document.getElementById('input-user-semester').value = state.userProfile.semester || '';
+        document.getElementById('input-user-goal').value = state.userProfile.dailyGoalHours || '';
+        openModal('modal-profile');
+      }
+
+      function renderCustomizeList() {
+        const list = document.getElementById('customize-list');
+        if (!list) return;
+        list.innerHTML = state.widgets.map((w, idx) => `
+          <div class="surface-subtle flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5">
+            <label class="flex items-center gap-2.5 text-xs font-medium cursor-pointer flex-1">
+              <input type="checkbox" data-widget-toggle="${w.id}" ${w.visible ? 'checked' : ''} class="h-4 w-4 rounded accent-teal-600" />
+              <span>${escapeHtml(w.title)}</span>
+            </label>
+            <div class="flex items-center gap-1">
+              <button data-widget-move="${idx}" data-dir="-1" class="btn-ghost rounded-md p-1 ${idx === 0 ? 'opacity-30 pointer-events-none' : ''}"><i data-lucide="chevron-up" class="h-3.5 w-3.5"></i></button>
+              <button data-widget-move="${idx}" data-dir="1" class="btn-ghost rounded-md p-1 ${idx === state.widgets.length - 1 ? 'opacity-30 pointer-events-none' : ''}"><i data-lucide="chevron-down" class="h-3.5 w-3.5"></i></button>
+            </div>
+          </div>
+        `).join('');
+        list.querySelectorAll('[data-widget-toggle]').forEach(cb => cb.addEventListener('change', () => {
+          const target = state.widgets.find(w => w.id === cb.dataset.widgetToggle);
+          if (target) target.visible = cb.checked;
+          saveState(true); renderMain(); lucide.createIcons();
+        }));
+        list.querySelectorAll('[data-widget-move]').forEach(btn => btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.widgetMove);
+          const next = idx + Number(btn.dataset.dir);
+          if (next < 0 || next >= state.widgets.length) return;
+          [state.widgets[idx], state.widgets[next]] = [state.widgets[next], state.widgets[idx]];
+          saveState(true); renderCustomizeList(); renderMain(); lucide.createIcons();
+        }));
+        lucide.createIcons();
+      }
+      function openCustomizeModal() { renderCustomizeList(); openModal('modal-customize'); }
+
+      function renderSearchResults(query) {
+        const container = document.getElementById('search-results');
+        if (!container) return;
+        const q = (query || '').trim().toLowerCase();
+        const rows = [];
+
+        state.disciplines.filter(d => !q || d.name.toLowerCase().includes(q)).forEach(d => {
+          rows.push({ title: d.name, sub: 'Disciplina', icon: 'book-marked', go: () => { state.activeView = 'academico'; state.academicTab = 'disciplinas'; } });
+        });
+        state.tasks.filter(t => !q || t.title.toLowerCase().includes(q)).forEach(t => {
+          rows.push({ title: t.title, sub: 'Tarefa', icon: 'check-square', go: () => { state.activeView = 'academico'; state.academicTab = 'tarefas'; } });
+        });
+        [...NAV_ITEMS.primary, ...NAV_ITEMS.modules, ...NAV_ITEMS.system]
+          .filter(i => !q || i.label.toLowerCase().includes(q) || (i.subtitle || '').toLowerCase().includes(q))
+          .forEach(i => rows.push({ title: i.label, sub: i.status === 'live' ? 'Módulo ativo' : `Etapa ${i.stage}`, icon: i.icon, go: () => { state.activeView = i.id; } }));
+
+        if (rows.length === 0) {
+          container.innerHTML = `<div class="px-4 py-6 text-center text-xs" style="color: var(--text-muted);">Nenhum resultado encontrado.</div>`;
+          return;
+        }
+        container.innerHTML = rows.slice(0, 12).map((r, i) => `
+          <button data-sr="${i}" class="btn-ghost flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <i data-lucide="${r.icon}" class="h-4 w-4 shrink-0" style="color: var(--accent);"></i>
+              <span class="text-xs font-semibold truncate">${escapeHtml(r.title)}</span>
+            </span>
+            <span class="text-[10px] shrink-0" style="color: var(--text-muted);">${escapeHtml(r.sub)}</span>
+          </button>
+        `).join('');
+        container.querySelectorAll('[data-sr]').forEach(btn => btn.addEventListener('click', () => {
+          rows[Number(btn.dataset.sr)].go();
+          saveState(true); closeModal('modal-search'); renderAll();
+        }));
+        lucide.createIcons();
+      }
+
+      function exportBackup() {
+        state.lastBackup = new Date().toISOString();
+        saveState(true);
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `med-study-hub-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup exportado em JSON.');
+        if (state.activeView === 'configuracoes') renderMain();
+      }
+
+      function openMobileSidebar() {
+        document.getElementById('sidebar').classList.remove('-translate-x-full');
+        document.getElementById('sidebar-overlay').classList.remove('hidden');
+      }
+      function closeMobileSidebar() {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebar-overlay').classList.add('hidden');
+      }
+
+      // Wire static controls
+      document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.closeModal)));
+      document.getElementById('btn-open-mobile').addEventListener('click', openMobileSidebar);
+      document.getElementById('btn-close-mobile').addEventListener('click', closeMobileSidebar);
+      document.getElementById('sidebar-overlay').addEventListener('click', closeMobileSidebar);
+      document.getElementById('btn-collapse-sidebar').addEventListener('click', () => { state.sidebarCollapsed = !state.sidebarCollapsed; saveState(true); renderSidebar(); lucide.createIcons(); });
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(true); applyTheme(); if (state.activeView === 'configuracoes') renderMain(); });
+      document.getElementById('btn-customize-dashboard').addEventListener('click', openCustomizeModal);
+      document.getElementById('btn-close-customize').addEventListener('click', () => closeModal('modal-customize'));
+      document.getElementById('btn-save-customize').addEventListener('click', () => { closeModal('modal-customize'); showToast('Layout atualizado.'); });
+      document.getElementById('btn-reset-layout').addEventListener('click', () => { state.widgets = JSON.parse(JSON.stringify(DEFAULT_WIDGETS)); saveState(true); renderCustomizeList(); renderMain(); lucide.createIcons(); });
+      document.getElementById('btn-open-profile').addEventListener('click', openProfileModal);
+      document.getElementById('btn-close-profile').addEventListener('click', () => closeModal('modal-profile'));
+      document.getElementById('btn-cancel-profile').addEventListener('click', () => closeModal('modal-profile'));
+      document.getElementById('btn-open-search').addEventListener('click', () => { const i = document.getElementById('search-input'); i.value = ''; renderSearchResults(''); openModal('modal-search'); setTimeout(() => i.focus(), 60); });
+      document.getElementById('btn-close-search').addEventListener('click', () => closeModal('modal-search'));
+      document.getElementById('search-input').addEventListener('input', (e) => renderSearchResults(e.target.value));
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => closeModal('modal-confirm-reset'));
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => { state = defaultState(); saveState(true); closeModal('modal-confirm-reset'); applyTheme(); renderAll(); showToast('Dados locais apagados.'); });
+
+      // Form submissions
+      document.getElementById('form-profile').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.userProfile = {
+          name: document.getElementById('input-user-name').value.trim(),
+          university: document.getElementById('input-user-uni').value.trim(),
+          semester: document.getElementById('input-user-semester').value,
+          dailyGoalHours: document.getElementById('input-user-goal').value.trim()
+        };
+        saveState(false); closeModal('modal-profile'); renderAll();
+      });
+
+      document.getElementById('form-discipline').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('disc-id').value;
+        const payload = {
+          name: document.getElementById('disc-name').value.trim(),
+          professorId: document.getElementById('disc-prof').value,
+          color: document.getElementById('disc-color').value,
+          totalClasses: Number(document.getElementById('disc-total-classes').value) || 60,
+          maxAbsencePct: Number(document.getElementById('disc-max-abs').value) || 25,
+          minGrade: Number(document.getElementById('disc-min-grade').value) || 7
+        };
+        if (id) {
+          const d = getDisc(id);
+          if (d) Object.assign(d, payload);
+        } else {
+          state.disciplines.push({ id: uid('disc'), ...payload, absences: 0, topics: [] });
+        }
+        state.activeView = 'academico';
+        state.academicTab = 'disciplinas';
+        saveState(false); closeModal('modal-discipline'); renderAll();
+      });
+
+      document.getElementById('form-professor').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('prof-id').value;
+        const payload = {
+          name: document.getElementById('prof-name').value.trim(),
+          email: document.getElementById('prof-email').value.trim(),
+          notes: document.getElementById('prof-notes').value.trim()
+        };
+        if (id) {
+          const p = getProf(id);
+          if (p) Object.assign(p, payload);
+        } else {
+          state.professors.push({ id: uid('prof'), ...payload });
+        }
+        state.activeView = 'academico';
+        state.academicTab = 'professores';
+        saveState(false); closeModal('modal-professor'); renderAll();
+      });
+
+      document.getElementById('form-task').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('task-id').value;
+        const payload = {
+          title: document.getElementById('task-title').value.trim(),
+          disciplineId: document.getElementById('task-disc').value,
+          priority: document.getElementById('task-priority').value,
+          dueDate: document.getElementById('task-due').value
+        };
+        if (id) {
+          const t = state.tasks.find(x => x.id === id);
+          if (t) Object.assign(t, payload);
+        } else {
+          state.tasks.push({ id: uid('task'), ...payload, done: false });
+        }
+        state.activeView = 'academico';
+        state.academicTab = 'tarefas';
+        saveState(false); closeModal('modal-task'); renderAll();
+      });
+
+      document.getElementById('form-assessment').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('ass-id').value;
+        const gRaw = document.getElementById('ass-grade').value;
+        const payload = {
+          title: document.getElementById('ass-title').value.trim(),
+          disciplineId: document.getElementById('ass-disc').value,
+          type: document.getElementById('ass-type').value,
+          date: document.getElementById('ass-date').value,
+          weight: Number(document.getElementById('ass-weight').value) || 1,
+          grade: gRaw === '' ? '' : Math.min(10, Math.max(0, Number(gRaw)))
+        };
+        if (id) {
+          const a = state.assessments.find(x => x.id === id);
+          if (a) Object.assign(a, payload);
+        } else {
+          state.assessments.push({ id: uid('ass'), ...payload });
+        }
+        state.activeView = 'academico';
+        state.academicTab = 'notas';
+        saveState(false); closeModal('modal-assessment'); renderAll();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          const i = document.getElementById('search-input');
+          i.value = ''; renderSearchResults(''); openModal('modal-search'); setTimeout(() => i.focus(), 60);
+        }
+        if (e.key === 'Escape') {
+          ['modal-search', 'modal-customize', 'modal-profile', 'modal-discipline', 'modal-professor', 'modal-task', 'modal-assessment', 'modal-confirm-reset'].forEach(closeModal);
+        }
+      });
+
+      applyTheme();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

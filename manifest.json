@@ -1,0 +1,10 @@
+{
+  "name": "MED STUDY HUB",
+  "short_name": "MedStudy",
+  "description": "Plataforma integrada para estudantes de medicina.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#0f766e",
+  "lang": "pt-BR"
+}
